@@ -91,7 +91,7 @@
     /* ---------- Scrollbar: Chrome's own bar is hidden and replaced ---------- */
     html{scrollbar-width:none}
     body::-webkit-scrollbar,html::-webkit-scrollbar{display:none;width:0;height:0}
-    .scroller{position:fixed;top:0;right:5px;bottom:0;z-index:80;width:8px;pointer-events:none}
+    .scroller{position:fixed;top:0;right:5px;bottom:0;z-index:80;width:14px;pointer-events:auto}
     .scroller i{position:absolute;left:0;width:100%;border-radius:999px;background:#08345c;pointer-events:auto;cursor:grab}
     .scroller i:hover{background:#0a4f8c}
     .scroller i:active{cursor:grabbing;background:#062844}
@@ -759,31 +759,47 @@
       const scroller = $('[data-scroller]');
       const thumb = $('[data-thumb]', scroller);
       if (scroller && thumb) {
+        const root = document.documentElement;
+        const metrics = () => {
+          const scrollable = root.scrollHeight - innerHeight;
+          const h = Math.max(46, innerHeight * innerHeight / root.scrollHeight);
+          return { scrollable, h, range: innerHeight - h };
+        };
         const place = () => {
-          const scrollable = document.documentElement.scrollHeight - innerHeight;
-          const needed = scrollable > 1;
-          scroller.hidden = !needed;
-          if (!needed) return;
-          const h = Math.max(46, innerHeight * innerHeight / document.documentElement.scrollHeight);
+          const { scrollable, h, range } = metrics();
+          scroller.hidden = scrollable <= 1;
+          if (scrollable <= 1) return;
           thumb.style.height = h + 'px';
-          thumb.style.top = (scrollY / scrollable) * (innerHeight - h) + 'px';
+          thumb.style.transform = 'translateY(' + (scrollY / scrollable) * range + 'px)';
         };
         addEventListener('scroll', place, { passive: true });
         addEventListener('resize', place);
         place();
+
         let drag = null;
+        const jump = (clientY) => {
+          const { scrollable, range } = metrics();
+          const y = Math.min(Math.max(clientY - drag.grab, 0), range);
+          /* instant, so smooth scrolling doesn't trail behind the pointer */
+          scrollTo({ top: (y / range) * scrollable, behavior: 'instant' });
+        };
         thumb.addEventListener('pointerdown', (e) => {
-          drag = { y: e.clientY, top: scrollY };
+          e.preventDefault();
+          const { range } = metrics();
+          const current = (scrollY / (root.scrollHeight - innerHeight)) * range;
+          drag = { grab: e.clientY - current };
           thumb.setPointerCapture(e.pointerId);
         });
-        thumb.addEventListener('pointermove', (e) => {
-          if (!drag) return;
-          const h = thumb.offsetHeight;
-          const range = innerHeight - h;
-          const scrollable = document.documentElement.scrollHeight - innerHeight;
-          scrollTo(0, drag.top + ((e.clientY - drag.y) / range) * scrollable);
+        thumb.addEventListener('pointermove', (e) => { if (drag) jump(e.clientY); });
+        const end = () => { drag = null; };
+        thumb.addEventListener('pointerup', end);
+        thumb.addEventListener('pointercancel', end);
+        /* clicking the track jumps the page there */
+        scroller.addEventListener('pointerdown', (e) => {
+          if (e.target === thumb) return;
+          const { scrollable, h, range } = metrics();
+          scrollTo({ top: ((e.clientY - h / 2) / range) * scrollable, behavior: 'smooth' });
         });
-        thumb.addEventListener('pointerup', () => { drag = null; });
       }
 
       /* Footer year */

@@ -58,7 +58,7 @@
     .btn:active{translate:4px 4px;box-shadow:0 0 0 var(--ink)}
     @media (hover:hover){.btn:hover{translate:-2px -2px;box-shadow:8px 8px 0 var(--ink)}.btn:hover:active{translate:4px 4px;box-shadow:0 0 0 var(--ink)}}
     .art{position:relative;display:grid;justify-items:center;padding-top:34px}
-    .art img{width:min(100%,380px);height:auto;background:var(--blue);border:4px solid var(--ink);border-radius:34px;box-shadow:12px 12px 0 var(--ink);rotate:3deg}
+    .art img{width:min(100%,380px);height:auto;background:var(--blue);border:4px solid var(--ink);border-radius:22%;box-shadow:12px 12px 0 var(--ink);rotate:3deg}
     .bubble{position:absolute;z-index:2;top:0;left:2%;padding:.65em 1em;background:var(--white);border:var(--bw) solid var(--ink);border-radius:20px;box-shadow:4px 4px 0 var(--ink);font:700 1.0625rem/1.3 var(--font-body);rotate:-4deg}
     .bubble::after{content:"";position:absolute;left:34px;bottom:-14px;width:22px;height:22px;background:var(--white);border:var(--bw) solid var(--ink);border-width:0 var(--bw) var(--bw) 0;rotate:45deg;border-bottom-right-radius:6px}
 
@@ -69,7 +69,7 @@
     @media (max-width:800px){
       .grid{grid-template-columns:1fr}
       .art{justify-items:start}
-      .art img{width:min(70%,300px);border-radius:28px;box-shadow:9px 9px 0 var(--ink)}
+      .art img{width:min(70%,300px);box-shadow:9px 9px 0 var(--ink)}
     }
     @media (max-width:560px){h1{text-shadow:var(--stroke-3),6px 6px 0 var(--ink)}}
     @media (prefers-reduced-motion:reduce){.pop{animation:none}.btn{transition:none}}
@@ -96,7 +96,7 @@
       <div class="copy">
         <p class="sticker pop">404 &middot; Page not found</p>
         <h1 class="pop" style="--d:80ms">Oops! Nothing here.</h1>
-        <p class="lead pop" style="--d:160ms">Maybe it moved. Maybe I broke it. Either way, the home page still works.</p>
+        <p class="lead pop" style="--d:160ms">Maybe it moved. Maybe I broke it. Or maybe it never existed. Either way, the home page still works.</p>
         <a class="btn pop" style="--d:240ms" href="/"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>Take me home</a>
       </div>
       <div class="art pop" style="--d:120ms">

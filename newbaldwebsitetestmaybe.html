@@ -182,7 +182,7 @@
 
     /* ---------- Sections ---------- */
     .section{position:relative;padding-block:clamp(56px,8vw,104px);border-bottom:4px solid var(--ink)}
-    .section--paper{background:var(--paper)}
+    .section--paper{background:var(--sky)}
     .section--accent{background:var(--accent)}
     .section--blue{background:var(--blue);overflow:hidden}
     .section-head{position:relative;display:grid;justify-items:start;gap:14px;margin-bottom:clamp(32px,4.5vw,56px)}
@@ -194,7 +194,7 @@
     @media (hover:hover){.project:hover{translate:-3px -3px;box-shadow:10px 10px 0 var(--ink)}}
     .p-vibe{grid-column:span 7}
     .p-tatom{grid-column:span 5}
-    .p-chlor,.p-bald,.p-block{grid-column:span 4}
+    .p-chlor,.p-bald,.p-block,.p-site{grid-column:span 4}
     .p-others{grid-column:span 12}
     .card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:var(--c,var(--accent));border-bottom:var(--bw) solid var(--ink)}
     .card-title{font:400 clamp(1.9rem,3vw,2.4rem)/1 var(--font-display);letter-spacing:.01em;text-shadow:2px 2px 0 rgba(255,255,255,.7)}
@@ -333,7 +333,7 @@
     "image": "https://s4il.is-a.dev/files/round-logo.png",
     "jobTitle": "Full-stack developer",
     "homeLocation": { "@type": "Place", "name": "Barcelona, Spain" },
-    "sameAs": ["https://github.com/S4IL21", "https://x.com/S4IL21", "https://www.youtube.com/@s4il21", "https://scratch.mit.edu/users/s4il/"]
+    "sameAs": ["https://github.com/S4IL21", "https://dsc.gg/tatom"]
   }
   </script>
 </head>
@@ -457,7 +457,7 @@
               <figcaption class="shot-url">tatom.c00l.site</figcaption>
             </figure>
             <div class="card-body">
-              <p>I own this one. VibePost, BlockCoin and BaldBot all live here.</p>
+              <p>I own this one. It started because of BlockCoin, and VibePost, BlockCoin and BaldBot all live here now.</p>
               <p class="motto">&ldquo;We build things today. For a better web tomorrow.&rdquo;</p>
               <ul class="caps" role="list" aria-label="Projects under Tatom">
                 <li><a href="#vibepost">VibePost</a></li><li><a href="#baldbot">BaldBot</a></li><li><a href="#blockcoin">BlockCoin</a></li>
@@ -509,7 +509,8 @@
               <p>An economy bot where the currency is hair. Grow hairs, buy boosters and dominate the follicle economy.</p>
               <ul class="tags" role="list" aria-label="Built with"><li>Python</li><li>Docker</li></ul>
               <div class="actions">
-                <a class="btn" href="https://discord.com/oauth2/authorize?client_id=1407055827487031336" target="_blank" rel="noopener noreferrer">Add to Discord <svg class="i" aria-hidden="true"><use href="#i-ur"/></svg><span class="sr-only">(opens in a new tab)</span></a>
+                <a class="btn" href="https://baldbot.is-a.bot/" target="_blank" rel="noopener noreferrer">Visit BaldBot <svg class="i" aria-hidden="true"><use href="#i-ur"/></svg><span class="sr-only">(opens in a new tab)</span></a>
+                <a class="btn btn--white" href="https://discord.com/oauth2/authorize?client_id=1407055827487031336" target="_blank" rel="noopener noreferrer">Add to Discord <svg class="i" aria-hidden="true"><use href="#i-ur"/></svg><span class="sr-only">(opens in a new tab)</span></a>
               </div>
             </div>
           </article>
@@ -525,10 +526,25 @@
               <figcaption class="shot-url">blockcoin.vercel.app</figcaption>
             </figure>
             <div class="card-body">
-              <p>A social platform with a game twist: earn coins from likes, followers and views, then trade, gift or buy posts. Retired now, but the site is still up.</p>
+              <p>My first serious big project. A social platform with a game twist: earn coins from likes, followers and views, then trade, gift or buy posts. It&rsquo;s also what got Tatom started. Retired now, but the site is still up.</p>
               <ul class="tags" role="list" aria-label="Built with"><li>SvelteKit</li></ul>
               <div class="actions">
                 <a class="btn" href="https://blockcoin.vercel.app/" target="_blank" rel="noopener noreferrer">Visit <svg class="i" aria-hidden="true"><use href="#i-ur"/></svg><span class="sr-only">BlockCoin (opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- This website -->
+          <article class="card project p-site reveal" id="this-site" aria-labelledby="site-title">
+            <div class="card-top" style="--c:var(--orange)">
+              <h3 class="card-title" id="site-title">This website</h3>
+              <span class="sticker" style="--c:var(--white)">You&rsquo;re on it</span>
+            </div>
+            <div class="card-body">
+              <p>The page you&rsquo;re reading. Cartoon, one file, no framework. It&rsquo;s open source if you want to poke around.</p>
+              <ul class="tags" role="list" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+              <div class="actions">
+                <a class="btn" href="https://github.com/S4IL21/S4IL21.github.io" target="_blank" rel="noopener noreferrer">Source <svg class="i" aria-hidden="true"><use href="#i-ur"/></svg><span class="sr-only">(opens in a new tab)</span></a>
               </div>
             </div>
           </article>
@@ -608,16 +624,12 @@
           </div>
           <ul class="socials" role="list">
             <li><a class="social" href="https://github.com/S4IL21" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-github"/></svg>GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
-            <li><a class="social" href="https://x.com/S4IL21" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-x"/></svg>X<span class="sr-only"> (opens in a new tab)</span></a></li>
-            <li><a class="social" href="https://dsc.gg/tatom" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-discord"/></svg>Discord<span class="sr-only"> (Tatom Official server, opens in a new tab)</span></a></li>
-            <li><a class="social" href="https://www.youtube.com/@s4il21" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-youtube"/></svg>YouTube<span class="sr-only"> (opens in a new tab)</span></a></li>
-            <li><a class="social" href="https://scratch.mit.edu/users/s4il/" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-scratch"/></svg>Scratch<span class="sr-only"> (opens in a new tab)</span></a></li>
-            <li><a class="social" href="https://www.roblox.com/users/2023170110/profile" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-roblox"/></svg>Roblox<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a class="social" href="https://dsc.gg/tatom" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-discord"/></svg>Join the server<span class="sr-only"> (Tatom Official, opens in a new tab)</span></a></li>
           </ul>
         </div>
         <div class="contact-art">
           <p class="bubble">Hit me up!</p>
-          <img class="big" src="assets/img/mascot/derp.svg" width="163" height="158" alt="Cartoon S4IL looking dumb" loading="lazy">
+          <img class="big" src="assets/img/mascot/cute.svg" width="163" height="158" alt="Cartoon S4IL looking cute" loading="lazy">
         </div>
       </div>
     </section>

@@ -88,6 +88,14 @@
       --pop:cubic-bezier(.2,.9,.3,1.25);
     }
 
+    /* ---------- Scrollbar ---------- */
+    *{scrollbar-width:auto;scrollbar-color:var(--accent) var(--white)}
+    ::-webkit-scrollbar{width:18px;height:18px}
+    ::-webkit-scrollbar-track{background:var(--white);border-left:var(--bw) solid var(--ink)}
+    ::-webkit-scrollbar-thumb{background:var(--accent);border:var(--bw) solid var(--ink);border-radius:10px}
+    ::-webkit-scrollbar-thumb:hover{background:var(--sky)}
+    ::-webkit-scrollbar-corner{background:var(--white)}
+
     /* ---------- Base ---------- */
     *,*::before,*::after{box-sizing:border-box}
     html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--header-h) + 16px)}

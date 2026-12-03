@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>S4IL | Social platforms, Discord bots and weird tools</title>
+  <title>S4IL · Code. Learn. Repeat.</title>
   <meta name="description" content="S4IL builds social platforms, Discord bots and weird little tools. Check out VibePost, Tatom, BaldBot and more.">
   <meta name="author" content="S4IL">
   <link rel="canonical" href="https://s4il.is-a.dev/">
@@ -182,7 +182,7 @@
 
     /* ---------- Sections ---------- */
     .section{position:relative;padding-block:clamp(56px,8vw,104px);border-bottom:4px solid var(--ink)}
-    .section--paper{background-color:var(--paper);background-image:radial-gradient(rgba(11,11,15,.13) 1.6px,transparent 1.9px);background-size:22px 22px}
+    .section--paper{background:var(--paper)}
     .section--accent{background:var(--accent)}
     .section--blue{background:var(--blue);overflow:hidden}
     .section-head{position:relative;display:grid;justify-items:start;gap:14px;margin-bottom:clamp(32px,4.5vw,56px)}
@@ -228,7 +228,7 @@
     .element b{align-self:center;justify-self:center;font:400 1.55rem/1 var(--font-display)}
     .element sup{font-size:.55em;vertical-align:.6em}
 
-    .art{position:relative;display:grid;place-items:center;min-height:250px;padding:30px;border-bottom:var(--bw) solid var(--ink);background-color:var(--c);background-image:radial-gradient(rgba(11,11,15,.18) 1.6px,transparent 1.9px);background-size:18px 18px}
+    .art{position:relative;display:grid;place-items:center;min-height:250px;padding:30px;border-bottom:var(--bw) solid var(--ink);background:var(--c)}
     .art--fill{flex:1 1 auto}
     .art img.sq{width:min(58%,190px);height:auto;aspect-ratio:1;background:var(--white);border:4px solid var(--ink);border-radius:26px;box-shadow:8px 8px 0 var(--ink);rotate:4deg}
     .art .bubble{top:14px;left:12px;max-width:11em;font-size:.95rem;font-family:var(--font-body)}
@@ -252,17 +252,6 @@
     .stats>div{display:grid;grid-template-columns:7.6em 1fr;gap:12px;align-items:center}
     .stats dt{justify-self:start;padding:.1em .6em;background:var(--ink);color:var(--accent);border-radius:8px;font:700 .75rem/1.7 var(--font-mono);letter-spacing:.04em;text-transform:uppercase}
     .stats dd{font-weight:700;line-height:1.3}
-    .stack{margin-top:clamp(40px,6vw,72px);display:grid;gap:20px}
-    .stack h3{font:400 clamp(2rem,4vw,2.9rem)/1 var(--font-display);text-shadow:var(--stroke-3),4px 4px 0 var(--ink);color:var(--white)}
-    .pills{display:flex;flex-wrap:wrap;gap:12px}
-    .pills li{padding:.4em .95em;background:var(--white);border:var(--bw) solid var(--ink);border-radius:14px;box-shadow:3px 3px 0 var(--ink);font:700 1.0625rem/1.3 var(--font-body)}
-    .pills li:nth-child(5n+1){background:var(--sky)}
-    .pills li:nth-child(5n+2){background:var(--paper)}
-    .pills li:nth-child(5n+3){background:var(--green)}
-    .pills li:nth-child(5n+4){background:var(--white)}
-    .pills li:nth-child(5n+5){background:var(--purple)}
-    .pills li.more{background:transparent;border-style:dashed;box-shadow:none}
-
     /* ---------- Contact ---------- */
     .contact-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(28px,5vw,64px);align-items:center}
     .contact-copy{display:grid;justify-items:start;gap:clamp(18px,2.4vw,26px)}
@@ -344,7 +333,7 @@
     "image": "https://s4il.is-a.dev/files/round-logo.png",
     "jobTitle": "Full-stack developer",
     "homeLocation": { "@type": "Place", "name": "Barcelona, Spain" },
-    "sameAs": ["https://github.com/S4IL21", "https://www.youtube.com/@-How-To-Tutorials-", "https://scratch.mit.edu/users/s4il/"]
+    "sameAs": ["https://github.com/S4IL21", "https://x.com/S4IL21", "https://www.youtube.com/@s4il21", "https://scratch.mit.edu/users/s4il/"]
   }
   </script>
 </head>
@@ -369,6 +358,7 @@
       <symbol id="b-youtube" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
       <symbol id="b-scratch" viewBox="0 0 24 24"><path d="M11.406 11.312c-.78-.123-1.198-.654-.99-2.295l.023-.198c.175-1.426.321-1.743.996-1.706.198.013.426.14.654.33.211.247.68.568.945 1.204.19.466.254.77.281 1.098l.042.402v-.002a.68.68 0 0 0 1.342-.007c.008-.044.176-4.365.176-4.436 0-.38-.302-.69-.68-.696a.685.685 0 0 0-.682.688c0 .009-.001.605-.014 1.206-.536-.592-1.223-1.123-1.994-1.17-2.058-.11-2.283 1.811-2.419 2.918l-.02.196c-.278 2.189.441 3.569 2.13 3.837 1.838.293 3.063.72 3.074 1.868.007.446-.224.903-.627 1.254a2.163 2.163 0 0 1-1.749.507 3.233 3.233 0 0 1-.539-.141c-.24-.136-.847-.51-1.154-.942-.26-.364-.35-.937-.378-1.3.004-.163.005-.27.005-.283a.69.69 0 0 0-.669-.703.689.689 0 0 0-.696.682c0 .013-.017 1.367-.066 2.183-.07 1.313 0 2.426 0 2.474.028.382.35.67.727.644a.681.681 0 0 0 .635-.733c0-.006-.033-.545-.029-1.29a5.21 5.21 0 0 0 1.938.773 3.451 3.451 0 0 0 2.856-.82c.713-.619 1.122-1.464 1.11-2.32-.024-2.555-2.865-3.004-4.228-3.222M14.174 0a5.51 5.51 0 0 0-2.724.723h-.112c-2.637 0-4.937 1.392-6.15 3.728-.728 1.393-.9 2.75-.999 3.579-.012.089-.018.17-.028.262-.12.974-.123 1.904-.01 2.772a5.824 5.824 0 0 0-.625 2.529v.016a58.919 58.919 0 0 1-.057 1.95 29.72 29.72 0 0 0-.008 2.94l.013.209C3.698 21.676 6.159 24 9.083 24a5.516 5.516 0 0 0 3.463-1.21 8.357 8.357 0 0 0 5.195-2.08c1.826-1.587 2.859-3.845 2.83-6.19-.013-1.362-.346-2.638-.978-3.763.117-1.273.221-4.996.221-5.03 0-3.103-2.484-5.67-5.539-5.727zm.056 2.675c1.642.03 2.978 1.412 2.978 3.081 0 .038-.145 4.497-.215 4.883a3.152 3.152 0 0 1-.203.69c.756.89 1.165 2 1.175 3.256.021 1.555-.681 3.076-1.926 4.16a5.763 5.763 0 0 1-3.8 1.444 5.986 5.986 0 0 1-.718-.048 3.386 3.386 0 0 1-.172.215 2.97 2.97 0 0 1-2.264 1.038c-1.573 0-2.897-1.255-3.013-2.856l-.008-.122a27.366 27.366 0 0 1 .005-2.662c.039-.679.06-1.831.062-2.08a3.124 3.124 0 0 1 .783-2.025c-.237-.835-.312-1.836-.167-3.02l.024-.212c.083-.695.208-1.72.72-2.7.765-1.473 2.168-2.318 3.848-2.318a4.568 4.568 0 0 1 .824.07c.546-.5 1.27-.81 2.067-.794Z"/></symbol>
       <symbol id="b-roblox" viewBox="0 0 24 24"><path d="M18.926 23.998 0 18.892 5.075.002 24 5.108ZM15.348 10.09l-5.282-1.453-1.414 5.273 5.282 1.453z"/></symbol>
+      <symbol id="b-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
       <symbol id="star" viewBox="0 0 24 24"><path d="M12 1.5l2.5 8.2L22.5 12l-8 2.3L12 22.5l-2.5-8.2L1.5 12l8-2.3z"/></symbol>
     </defs>
   </svg>
@@ -580,7 +570,7 @@
 
           <aside class="card char reveal" aria-label="S4IL at a glance">
             <div class="char-head">
-              <img src="assets/img/mascot/cute.svg" width="163" height="158" alt="" loading="lazy">
+              <img src="assets/img/mascot/waving.svg" width="163" height="158" alt="" loading="lazy">
               <div>
                 <p class="char-name">S4IL</p>
                 <p class="char-sub">@S4IL21</p>
@@ -597,18 +587,6 @@
           </aside>
         </div>
 
-        <div class="stack reveal">
-          <h3>Stuff I use</h3>
-          <ul class="pills" role="list">
-            <li>Python</li><li>JavaScript</li><li>TypeScript</li><li>Node.js</li><li>HTML</li><li>CSS</li><li>SCSS</li>
-            <li>SvelteKit</li><li>Tailwind CSS</li><li>Alpine.js</li><li>Tkinter</li><li>ttkbootstrap</li>
-            <li>Discord API</li><li>Docker</li><li>Docker Compose</li><li>Git</li><li>GitHub</li><li>GitHub Pages</li><li>Vercel</li>
-            <li>Batch</li><li>VBScript</li><li>Scratch</li><li>MIT App Inventor</li>
-            <li>Java</li><li>C#</li><li>C++</li><li>Lua</li>
-            <li>AI agents</li><li>Automation</li><li>Self-hosting</li>
-            <li class="more">and more</li>
-          </ul>
-        </div>
       </div>
     </section>
 
@@ -630,15 +608,16 @@
           </div>
           <ul class="socials" role="list">
             <li><a class="social" href="https://github.com/S4IL21" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-github"/></svg>GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a class="social" href="https://x.com/S4IL21" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-x"/></svg>X<span class="sr-only"> (opens in a new tab)</span></a></li>
             <li><a class="social" href="https://dsc.gg/tatom" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-discord"/></svg>Discord<span class="sr-only"> (Tatom Official server, opens in a new tab)</span></a></li>
-            <li><a class="social" href="https://www.youtube.com/@-How-To-Tutorials-" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-youtube"/></svg>YouTube<span class="sr-only"> (opens in a new tab)</span></a></li>
+            <li><a class="social" href="https://www.youtube.com/@s4il21" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-youtube"/></svg>YouTube<span class="sr-only"> (opens in a new tab)</span></a></li>
             <li><a class="social" href="https://scratch.mit.edu/users/s4il/" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-scratch"/></svg>Scratch<span class="sr-only"> (opens in a new tab)</span></a></li>
             <li><a class="social" href="https://www.roblox.com/users/2023170110/profile" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#b-roblox"/></svg>Roblox<span class="sr-only"> (opens in a new tab)</span></a></li>
           </ul>
         </div>
         <div class="contact-art">
           <p class="bubble">Hit me up!</p>
-          <img class="big" src="assets/img/mascot/blushing.svg" width="163" height="158" alt="Cartoon S4IL blushing" loading="lazy">
+          <img class="big" src="assets/img/mascot/derp.svg" width="163" height="158" alt="Cartoon S4IL looking dumb" loading="lazy">
         </div>
       </div>
     </section>

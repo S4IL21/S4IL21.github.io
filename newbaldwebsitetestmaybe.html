@@ -194,9 +194,10 @@
     @media (hover:hover){.project:hover{translate:-3px -3px;box-shadow:10px 10px 0 var(--ink)}}
     .p-vibe{grid-column:span 7}
     .p-tatom{grid-column:span 5}
-    .p-chlor,.p-bald,.p-block,.p-site{grid-column:span 4}
-    .site-shot{display:grid;place-items:center;gap:14px;min-height:230px;padding:34px 24px;border-bottom:var(--bw) solid var(--ink);background:var(--blue)}
-    .site-shot img{width:min(46%,150px);height:auto;border:4px solid var(--ink);border-radius:22%;box-shadow:7px 7px 0 var(--ink);rotate:-4deg}
+    .p-chlor,.p-bald,.p-block{grid-column:span 4}
+    .p-site{grid-column:span 12}
+    .site-shot{display:grid;place-items:center;gap:14px;min-height:0;padding:28px 24px;border-bottom:0;border-right:var(--bw) solid var(--ink);background:var(--blue)}
+    .site-shot img{width:min(58%,170px);height:auto;border:4px solid var(--ink);border-radius:22%;box-shadow:7px 7px 0 var(--ink);rotate:-4deg}
     .p-others{grid-column:span 12}
     .card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:var(--c,var(--accent));border-bottom:var(--bw) solid var(--ink)}
     .card-title{font:400 clamp(1.9rem,3vw,2.4rem)/1 var(--font-display);letter-spacing:.01em;text-shadow:2px 2px 0 rgba(255,255,255,.7)}
@@ -291,7 +292,7 @@
       .shot--fill{flex:none;min-height:0;aspect-ratio:760/800}
       .art--fill{flex:none}
       .wide{grid-template-columns:1fr}
-      .wide .art{border-right:0;border-bottom:var(--bw) solid var(--ink);padding-block:28px}
+      .wide .art,.site-shot{border-right:0;border-bottom:var(--bw) solid var(--ink);padding-block:28px}
       .contact-art{justify-items:start}
       .contact-art img.big{width:min(70%,300px)}
     }
@@ -412,7 +413,7 @@
         <div class="hero-art">
           <p class="bubble">Building VibePost right now!</p>
           <div class="mascot">
-            <img src="assets/img/mascot/png/waving.png" width="1302" height="1261" alt="Cartoon S4IL waving, in sunglasses and a teal hoodie" fetchpriority="high" decoding="async">
+            <img src="assets/img/mascot/png/waving.png" width="1956" height="1896" alt="Cartoon S4IL waving, in sunglasses and a teal hoodie" fetchpriority="high" decoding="async">
           </div>
         </div>
       </div>
@@ -538,20 +539,22 @@
           </article>
 
           <!-- This website -->
-          <article class="card project p-site reveal" id="this-site" aria-labelledby="site-title">
-            <div class="card-top" style="--c:var(--orange)">
-              <h3 class="card-title" id="site-title">This website</h3>
-              <span class="sticker" style="--c:var(--white)">You&rsquo;re on it</span>
-            </div>
+          <article class="card project p-site wide reveal" id="this-site" aria-labelledby="site-title">
             <div class="site-shot">
-              <img src="assets/img/mascot/png/happy.png" width="1302" height="1261" alt="" loading="lazy">
+              <img src="assets/img/mascot/png/happy.png" width="1956" height="1896" alt="" loading="lazy">
               <p class="wide-cap">s4il.is-a.dev</p>
             </div>
-            <div class="card-body">
-              <p>My own portfolio. Thick outlines, flat colour, no framework. The whole thing is one file, and it&rsquo;s open source.</p>
-              <ul class="tags" role="list" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-              <div class="actions">
-                <a class="btn" href="https://github.com/S4IL21/S4IL21.github.io" target="_blank" rel="noopener noreferrer">Source <svg class="i" aria-hidden="true"><use href="#i-ur"/></svg><span class="sr-only">(opens in a new tab)</span></a>
+            <div>
+              <div class="card-top" style="--c:var(--orange)">
+                <h3 class="card-title" id="site-title">This website</h3>
+                <span class="sticker" style="--c:var(--white)">You&rsquo;re on it</span>
+              </div>
+              <div class="card-body">
+                <p>My own portfolio. Thick outlines, flat colour, no framework. The whole thing is one file, and it&rsquo;s open source.</p>
+                <ul class="tags" role="list" aria-label="Built with"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+                <div class="actions">
+                  <a class="btn" href="https://github.com/S4IL21/S4IL21.github.io" target="_blank" rel="noopener noreferrer">Source <svg class="i" aria-hidden="true"><use href="#i-ur"/></svg><span class="sr-only">(opens in a new tab)</span></a>
+                </div>
               </div>
             </div>
           </article>
@@ -593,7 +596,7 @@
 
           <aside class="card char reveal" aria-label="S4IL at a glance">
             <div class="char-head">
-              <img src="assets/img/mascot/png/waving.png" width="1302" height="1261" alt="" loading="lazy">
+              <img src="assets/img/mascot/png/waving.png" width="1956" height="1896" alt="" loading="lazy">
               <div>
                 <p class="char-name">S4IL</p>
                 <p class="char-sub">@S4IL21</p>
@@ -637,7 +640,7 @@
         </div>
         <div class="contact-art">
           <p class="bubble">Hit me up!</p>
-          <img class="big" src="assets/img/mascot/png/cute.png" width="1302" height="1261" alt="Cartoon S4IL looking cute" loading="lazy">
+          <img class="big" src="assets/img/mascot/png/cute.png" width="1956" height="1896" alt="Cartoon S4IL looking cute" loading="lazy">
         </div>
       </div>
     </section>

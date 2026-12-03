@@ -88,14 +88,13 @@
       --pop:cubic-bezier(.2,.9,.3,1.25);
     }
 
-    /* ---------- Scrollbar: thin dark-blue overlay, no arrows, no track ---------- */
-    *{scrollbar-width:thin;scrollbar-color:#08345c transparent}
-    ::-webkit-scrollbar{width:10px;height:10px}
-    ::-webkit-scrollbar-track{background:transparent}
-    ::-webkit-scrollbar-thumb{background:#08345c;border:2px solid transparent;border-radius:999px;background-clip:padding-box}
-    ::-webkit-scrollbar-thumb:hover{background:#0a4f8c;background-clip:padding-box}
-    ::-webkit-scrollbar-button{display:none;width:0;height:0}
-    ::-webkit-scrollbar-corner{background:transparent}
+    /* ---------- Scrollbar: Chrome's own bar is hidden and replaced ---------- */
+    html{scrollbar-width:none}
+    body::-webkit-scrollbar,html::-webkit-scrollbar{display:none;width:0;height:0}
+    .scroller{position:fixed;top:0;right:5px;bottom:0;z-index:80;width:8px;pointer-events:none}
+    .scroller i{position:absolute;left:0;width:100%;border-radius:999px;background:#08345c;pointer-events:auto;cursor:grab}
+    .scroller i:hover{background:#0a4f8c}
+    .scroller i:active{cursor:grabbing;background:#062844}
 
     /* ---------- Base ---------- */
     *,*::before,*::after{box-sizing:border-box}
@@ -351,6 +350,7 @@
 </head>
 
 <body id="top">
+  <div class="scroller" data-scroller hidden><i data-thumb></i></div>
   <a class="skip" href="#main">Skip to content</a>
   <div class="sentinel" data-sentinel aria-hidden="true"></div>
 
@@ -753,6 +753,37 @@
             done('Selected', 'Could not copy automatically. The address is selected, press Ctrl or Command plus C.', false);
           }
         });
+      }
+
+      /* Custom scrollbar: Chrome's bar is hidden, this thumb floats over the page */
+      const scroller = $('[data-scroller]');
+      const thumb = $('[data-thumb]', scroller);
+      if (scroller && thumb) {
+        const place = () => {
+          const scrollable = document.documentElement.scrollHeight - innerHeight;
+          const needed = scrollable > 1;
+          scroller.hidden = !needed;
+          if (!needed) return;
+          const h = Math.max(46, innerHeight * innerHeight / document.documentElement.scrollHeight);
+          thumb.style.height = h + 'px';
+          thumb.style.top = (scrollY / scrollable) * (innerHeight - h) + 'px';
+        };
+        addEventListener('scroll', place, { passive: true });
+        addEventListener('resize', place);
+        place();
+        let drag = null;
+        thumb.addEventListener('pointerdown', (e) => {
+          drag = { y: e.clientY, top: scrollY };
+          thumb.setPointerCapture(e.pointerId);
+        });
+        thumb.addEventListener('pointermove', (e) => {
+          if (!drag) return;
+          const h = thumb.offsetHeight;
+          const range = innerHeight - h;
+          const scrollable = document.documentElement.scrollHeight - innerHeight;
+          scrollTo(0, drag.top + ((e.clientY - drag.y) / range) * scrollable);
+        });
+        thumb.addEventListener('pointerup', () => { drag = null; });
       }
 
       /* Footer year */
